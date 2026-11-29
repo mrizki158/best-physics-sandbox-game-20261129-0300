@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Crumbleworks — a physics sandbox</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #1a2233; }
+  #game { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: crosshair; }
+  #fallback {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    color: #f4f7fb; font: 16px system-ui, sans-serif; text-align: center; display: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="fallback">Crumbleworks needs JavaScript. Enable it and reload.</div>
+<script>
+  document.getElementById('fallback').style.display = 'block';
+</script>
+<script type="module" src="./src/main.js"></script>
+<script>
+  // Hide the fallback note once the module boots.
+  window.addEventListener('load', function () {
+    if (window.__game) document.getElementById('fallback').style.display = 'none';
+  });
+</script>
+</body>
+</html>
